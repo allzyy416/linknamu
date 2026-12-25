@@ -89,58 +89,6 @@ body::before {
   );
 }
 
-.neural-edges {
-  fill: none;
-  stroke: var(--neural);
-  stroke-opacity: 0.3;
-  stroke-width: 1.2;
-}
-
-.neural-node {
-  fill: var(--neural);
-  fill-opacity: 0.6;
-}
-
-.neural-halo {
-  fill: var(--neural);
-  fill-opacity: 0.14;
-}
-
-.neural-signal {
-  fill: none;
-  stroke: var(--neural-signal);
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-dasharray: 0.16 2;
-  stroke-dashoffset: 0.2;
-  opacity: 0;
-  animation: neural-signal 7s ease-in-out infinite;
-}
-
-@keyframes neural-signal {
-  0% {
-    stroke-dashoffset: 0.16;
-    opacity: 0;
-  }
-  8% {
-    opacity: 0.85;
-  }
-  30% {
-    opacity: 0.85;
-  }
-  40%,
-  100% {
-    stroke-dashoffset: -1;
-    opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .neural-signal {
-    animation: none;
-  }
-}
-
 @layer components {
   .glass {
     background: var(--glass);
