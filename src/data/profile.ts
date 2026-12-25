@@ -8,7 +8,7 @@ export type LinkItem = {
 
 export const profile = {
   name: "gyeseong",
-  bio: "요즘 AI 개발에 관심이 많아요.",
+  bio: "Second Brain",
   image: "/profile.jpg",
 };
 
