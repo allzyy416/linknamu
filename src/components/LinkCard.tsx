@@ -11,7 +11,8 @@ export default function LinkCard({ id, title, description, url }: LinkItem) {
   return (
     <a
       href={url}
-      target="_blank"
+      // 메일 주소는 새 탭으로 열면 빈 탭이 남으므로 제외합니다.
+      target={url.startsWith("mailto:") ? undefined : "_blank"}
       rel="noopener noreferrer"
       onClick={recordClick}
       onAuxClick={(event) => {
