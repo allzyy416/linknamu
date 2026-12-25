@@ -7,9 +7,9 @@ export type LinkItem = {
 };
 
 export const profile = {
-  name: "김클로",
-  bio: "세계 최강 바이브코더",
-  image: "/profile.svg",
+  name: "gyeseong",
+  bio: "요즘 AI 개발에 관심이 많아요.",
+  image: "https://placehold.co/160x160/orange/white",
 };
 
 // 예시 링크입니다. 본인의 주소로 바꿔 주세요.

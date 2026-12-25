@@ -11,6 +11,7 @@ export default function Profile({ name, bio, image }: ProfileProps) {
         width={160}
         height={160}
         priority
+        unoptimized={image.startsWith("https://")}
         className="h-40 w-40 rounded-full object-cover"
       />
       <h1 className="mt-6 text-2xl font-bold">{name}</h1>
