@@ -4,20 +4,105 @@
 
 :root {
   color-scheme: light;
-  --background: #fafaf9;
-  --foreground: #1c1917;
+  --foreground: #33261d;
+  --muted: #705c4e;
+  --accent: #b4532a;
+  --page: linear-gradient(165deg, #fffaf0 0%, #ffeedd 50%, #ffd9c2 100%);
+  --glow-1: rgb(255 190 150 / 0.55);
+  --glow-2: rgb(255 224 170 / 0.6);
+  --glass: rgb(255 255 255 / 0.45);
+  --glass-hover: rgb(255 255 255 / 0.65);
+  --glass-border: rgb(255 255 255 / 0.75);
+  --glass-shadow: 0 8px 24px -8px rgb(150 85 45 / 0.18);
+  --photo-ring: rgb(255 255 255 / 0.85);
+  --photo-shadow: 0 2px 6px rgb(120 65 30 / 0.16),
+    0 20px 40px -12px rgb(120 65 30 / 0.38);
 }
 
 .dark {
   color-scheme: dark;
-  --background: #0c0a09;
-  --foreground: #f5f5f4;
+  --foreground: #f8ede4;
+  --muted: #c9b3a4;
+  --accent: #ffb48a;
+  --page: linear-gradient(165deg, #1d1613 0%, #261a15 50%, #35211a 100%);
+  --glow-1: rgb(200 100 60 / 0.28);
+  --glow-2: rgb(170 115 60 / 0.2);
+  --glass: rgb(255 240 230 / 0.07);
+  --glass-hover: rgb(255 240 230 / 0.12);
+  --glass-border: rgb(255 235 220 / 0.14);
+  --glass-shadow: 0 8px 24px -8px rgb(0 0 0 / 0.45);
+  --photo-ring: rgb(255 235 220 / 0.18);
+  --photo-shadow: 0 2px 6px rgb(0 0 0 / 0.3),
+    0 20px 40px -12px rgb(0 0 0 / 0.65);
+}
+
+html {
+  background: #ffeedd;
+}
+
+html.dark {
+  background: #261a15;
 }
 
 body {
   color: var(--foreground);
-  background: var(--background);
-  font-family: "Pretendard", -apple-system, BlinkMacSystemFont,
-    "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  font-family: "Pretendard Variable", Pretendard, -apple-system,
+    BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR",
+    sans-serif;
+  letter-spacing: -0.01em;
   word-break: keep-all;
+}
+
+/* 스크롤해도 배경이 끊기지 않도록 화면에 고정합니다. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 85% 62%, var(--glow-1), transparent 45%),
+    radial-gradient(circle at 10% 30%, var(--glow-2), transparent 45%),
+    var(--page);
+}
+
+@layer components {
+  .glass {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+  }
+
+  .glass-interactive {
+    transition:
+      background-color 200ms ease,
+      transform 200ms ease;
+  }
+
+  .glass-interactive:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  @media (hover: hover) {
+    .glass-interactive:hover {
+      background: var(--glass-hover);
+      transform: translateY(-2px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .glass-interactive,
+    .glass-interactive:hover {
+      transform: none;
+      transition: none;
+    }
+  }
+
+  .photo {
+    box-shadow:
+      0 0 0 5px var(--photo-ring),
+      var(--photo-shadow);
+  }
 }

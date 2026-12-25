@@ -5,11 +5,11 @@ import { links, profile } from "@/data/profile";
 
 export default function Home() {
   return (
-    <div className="mx-auto min-h-dvh w-full max-w-md px-5 pb-12 pt-4">
+    <div className="mx-auto min-h-dvh w-full max-w-md px-7 pb-16 pt-6 sm:pt-10">
       <div className="flex justify-end">
         <ThemeToggle />
       </div>
-      <main className="mt-4 flex flex-col gap-10">
+      <main className="mt-6 flex flex-col gap-12">
         <Profile {...profile} />
         <LinkList links={links} />
       </main>

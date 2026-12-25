@@ -18,11 +18,11 @@ export default function LinkCard({ id, title, description, url }: LinkItem) {
       onAuxClick={(event) => {
         if (event.button === 1) recordClick();
       }}
-      className="flex min-h-16 flex-col justify-center rounded-xl border border-stone-200 bg-white px-5 py-3 text-center transition-colors hover:border-emerald-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 dark:border-stone-700 dark:bg-stone-900 dark:hover:border-emerald-400 dark:focus-visible:outline-emerald-400"
+      className="glass glass-interactive flex min-h-[4.5rem] flex-col justify-center rounded-3xl px-6 py-4 text-center"
     >
       <span className="font-semibold">{title}</span>
       {description && (
-        <span className="mt-0.5 text-sm text-stone-600 dark:text-stone-400">
+        <span className="mt-0.5 text-sm text-muted">
           {description}
         </span>
       )}
