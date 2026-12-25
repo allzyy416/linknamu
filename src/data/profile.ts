@@ -9,7 +9,7 @@ export type LinkItem = {
 export const profile = {
   name: "gyeseong",
   bio: "요즘 AI 개발에 관심이 많아요.",
-  image: "https://placehold.co/160x160/orange/white",
+  image: "/profile.jpg",
 };
 
 // 예시 링크입니다. 본인의 주소로 바꿔 주세요.
