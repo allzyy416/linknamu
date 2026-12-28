@@ -180,7 +180,7 @@ body::before {
   .marquee-track {
     display: flex;
     width: max-content;
-    animation: marquee 70s linear infinite;
+    animation: marquee 45s linear infinite;
   }
 
   .marquee-group,
