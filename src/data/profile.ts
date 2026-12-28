@@ -57,7 +57,7 @@ export const services: ServiceItem[] = [
     description:
       "국내외 주식 시세와 주요 지수, 업종 지도, 최신 뉴스를 한 화면에서 보는 주식 정보 서비스",
     url: "https://board.allzyy.com",
-    image: "/services/board.png",
+    image: "/services/board-2.png",
   },
   {
     id: "lotto",
@@ -65,7 +65,7 @@ export const services: ServiceItem[] = [
     description:
       "로또 6/45와 연금복권의 지난 회차 통계를 살펴보고, 기준을 골라 번호를 만드는 서비스",
     url: "https://lotto.allzyy.com",
-    image: "/services/lotto.png",
+    image: "/services/lotto-2.png",
   },
   {
     id: "trading",
@@ -73,7 +73,7 @@ export const services: ServiceItem[] = [
     description:
       "코인 실시간 시세와 매매 기록, 자산 흐름을 보여 주는 개인용 대시보드 (로그인 필요)",
     url: "https://trading.allzyy.com",
-    image: "/services/trading.png",
+    image: "/services/trading-2.png",
   },
   {
     id: "future",
@@ -81,7 +81,7 @@ export const services: ServiceItem[] = [
     description:
       "비트코인·이더리움 선물의 지표를 분석하고 모의투자로 전략을 시험하는 개인용 서비스 (로그인 필요)",
     url: "https://future.allzyy.com",
-    image: "/services/future.png",
+    image: "/services/future-2.png",
   },
   {
     id: "bestsearch",
