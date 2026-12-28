@@ -2,7 +2,6 @@ export type LinkItem = {
   /** 클릭 수 저장에 쓰이는 고유 키. 한 번 정하면 바꾸지 마세요. */
   id: string;
   title: string;
-  description?: string;
   url: string;
 };
 

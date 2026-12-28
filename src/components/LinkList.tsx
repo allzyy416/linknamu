@@ -23,7 +23,7 @@ export default function LinkList({ links, services }: LinkListProps) {
 
   return (
     <>
-      <ul className="mx-auto flex w-full max-w-md flex-col gap-6">
+      <ul className="-mt-6 flex flex-wrap justify-center gap-3">
         {links.map((link) => (
           <li key={link.id}>
             <LinkCard {...link} clicks={clicks[link.id] ?? 0} />

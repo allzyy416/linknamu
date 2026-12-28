@@ -1,18 +1,12 @@
 "use client";
 
 import type { LinkItem } from "@/data/profile";
+import { clickFormat } from "@/lib/click-format";
 import { trackClick } from "@/lib/track-click";
-import ClickCount from "./ClickCount";
 
 type LinkCardProps = LinkItem & { clicks: number };
 
-export default function LinkCard({
-  id,
-  title,
-  description,
-  url,
-  clicks,
-}: LinkCardProps) {
+export default function LinkCard({ id, title, url, clicks }: LinkCardProps) {
   return (
     <a
       href={url}
@@ -20,18 +14,13 @@ export default function LinkCard({
       target={url.startsWith("mailto:") ? undefined : "_blank"}
       rel="noopener noreferrer"
       {...trackClick(id)}
-      className="glass glass-interactive relative flex min-h-[4.5rem] flex-col justify-center rounded-3xl px-[4.5rem] py-4 text-center"
+      className="glass glass-interactive flex min-h-11 items-center gap-2 rounded-full px-4 text-sm"
     >
       <span className="font-semibold">{title}</span>
-      {description && (
-        <span className="mt-0.5 text-sm text-muted">
-          {description}
-        </span>
-      )}
-      <ClickCount
-        clicks={clicks}
-        className="absolute right-3.5 top-1/2 -translate-y-1/2"
-      />
+      <span className="tabular-nums text-muted">
+        <span className="sr-only">클릭 수 </span>
+        {clickFormat.format(clicks)}
+      </span>
     </a>
   );
 }
