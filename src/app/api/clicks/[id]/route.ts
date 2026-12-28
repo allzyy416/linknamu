@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { links } from "@/data/profile";
+import { clickIds } from "@/data/profile";
 import { clicksCollection } from "@/lib/clicks";
 import { getMongoClient } from "@/lib/mongodb";
 
@@ -10,7 +10,7 @@ export async function POST(
   { params }: { params: Promise<{ id: string }> },
 ) {
   const { id } = await params;
-  if (!links.some((link) => link.id === id)) {
+  if (!clickIds.includes(id)) {
     return NextResponse.json({ error: "Unknown link" }, { status: 404 });
   }
 

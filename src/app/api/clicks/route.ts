@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { links } from "@/data/profile";
+import { clickIds } from "@/data/profile";
 import { clicksCollection } from "@/lib/clicks";
 import { getMongoClient } from "@/lib/mongodb";
 
@@ -17,13 +17,12 @@ export async function GET() {
   }
 
   try {
-    const ids = links.map((link) => link.id);
     const docs = await clicksCollection(await connection)
-      .find({ _id: { $in: ids } })
+      .find({ _id: { $in: clickIds } })
       .toArray();
     const saved = new Map(docs.map((doc) => [doc._id, doc.count]));
     const counts = Object.fromEntries(
-      ids.map((id) => [id, saved.get(id) ?? 0]),
+      clickIds.map((id) => [id, saved.get(id) ?? 0]),
     );
     return NextResponse.json(counts, {
       headers: { "Cache-Control": "no-store" },

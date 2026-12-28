@@ -1,10 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { LinkItem } from "@/data/profile";
+import type { LinkItem, ServiceItem } from "@/data/profile";
 import LinkCard from "./LinkCard";
+import ServiceCard from "./ServiceCard";
 
-export default function LinkList({ links }: { links: LinkItem[] }) {
+type LinkListProps = { links: LinkItem[]; services: ServiceItem[] };
+
+export default function LinkList({ links, services }: LinkListProps) {
   const [clicks, setClicks] = useState<Record<string, number>>({});
 
   useEffect(() => {
@@ -19,12 +22,26 @@ export default function LinkList({ links }: { links: LinkItem[] }) {
   }, []);
 
   return (
-    <ul className="flex flex-col gap-6">
-      {links.map((link) => (
-        <li key={link.id}>
-          <LinkCard {...link} clicks={clicks[link.id] ?? 0} />
-        </li>
-      ))}
-    </ul>
+    <>
+      <ul className="mx-auto flex w-full max-w-md flex-col gap-6">
+        {links.map((link) => (
+          <li key={link.id}>
+            <LinkCard {...link} clicks={clicks[link.id] ?? 0} />
+          </li>
+        ))}
+      </ul>
+      <section aria-labelledby="services-title">
+        <h2 id="services-title" className="text-center text-xl font-bold">
+          내가 만든 서비스
+        </h2>
+        <ul className="mx-auto mt-6 grid max-w-md gap-6 md:max-w-none md:grid-cols-2">
+          {services.map((service) => (
+            <li key={service.id}>
+              <ServiceCard {...service} clicks={clicks[service.id] ?? 0} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
   );
 }
