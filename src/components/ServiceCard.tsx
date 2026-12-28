@@ -5,7 +5,7 @@ import type { ServiceItem } from "@/data/profile";
 import { trackClick } from "@/lib/track-click";
 import ClickCount from "./ClickCount";
 
-type ServiceCardProps = ServiceItem & { clicks: number };
+type ServiceCardProps = ServiceItem & { clicks: number; tabIndex?: number };
 
 export default function ServiceCard({
   id,
@@ -14,12 +14,14 @@ export default function ServiceCard({
   url,
   image,
   clicks,
+  tabIndex,
 }: ServiceCardProps) {
   return (
     <a
       href={url}
       target="_blank"
       rel="noopener noreferrer"
+      tabIndex={tabIndex}
       {...trackClick(id)}
       className="glass glass-interactive flex h-full flex-col rounded-3xl p-3"
     >

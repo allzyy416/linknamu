@@ -55,6 +55,8 @@ body {
     sans-serif;
   letter-spacing: -0.01em;
   word-break: keep-all;
+  /* 화면 끝까지 흐르는 서비스 줄 때문에 가로 스크롤이 생기지 않게 합니다. */
+  overflow-x: clip;
 }
 
 /* 스크롤해도 배경이 끊기지 않도록 화면에 고정합니다. */
@@ -128,5 +130,68 @@ body::before {
     box-shadow:
       0 0 0 5px var(--photo-ring),
       var(--photo-shadow);
+  }
+}
+
+/* PC 화면에서만 서비스 카드가 한 줄로 이어져 흘러갑니다. */
+@media (min-width: 1024px) {
+  .marquee {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    padding-block: 1rem 2rem;
+    overflow: hidden;
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 60s linear infinite;
+  }
+
+  .marquee-group,
+  .marquee-copy {
+    display: flex;
+    flex-shrink: 0;
+    justify-content: space-around;
+    min-width: 100vw;
+    max-width: none;
+    gap: 1.5rem;
+    margin: 0;
+    padding-right: 1.5rem;
+  }
+
+  .marquee:has(:focus-visible) .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+@media (min-width: 1024px) and (hover: hover) {
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+/* 움직임 줄이기를 켠 기기에서는 멈춘 채 옆으로 넘겨 봅니다. */
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .marquee {
+    overflow-x: auto;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+
+  .marquee-group {
+    padding-left: 1.5rem;
+  }
+
+  .marquee-copy {
+    display: none;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
   }
 }
