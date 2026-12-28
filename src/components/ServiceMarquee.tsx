@@ -7,13 +7,13 @@ type ServiceMarqueeProps = {
 };
 
 /**
- * 휴대폰은 한 줄에 1개, 태블릿은 2개로 쌓고, PC에서는 한 줄로 이어져 흘러갑니다.
+ * 휴대폰은 한 줄에 1개, 태블릿은 2개로 쌓고, PC에서는 한 줄에 4개씩 보이며 흘러갑니다.
  * 끊김 없이 돌도록 같은 목록을 하나 더 붙이며, 복제본은 PC에서만 보입니다.
  */
 export default function ServiceMarquee({ services, clicks }: ServiceMarqueeProps) {
   const cards = (copy: boolean) =>
     services.map((service) => (
-      <li key={service.id} className="lg:w-80 lg:shrink-0">
+      <li key={service.id}>
         <ServiceCard
           {...service}
           clicks={clicks[service.id] ?? 0}

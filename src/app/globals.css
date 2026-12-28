@@ -55,8 +55,6 @@ body {
     sans-serif;
   letter-spacing: -0.01em;
   word-break: keep-all;
-  /* 화면 끝까지 흐르는 서비스 줄 때문에 가로 스크롤이 생기지 않게 합니다. */
-  overflow-x: clip;
 }
 
 /* 스크롤해도 배경이 끊기지 않도록 화면에 고정합니다. */
@@ -133,13 +131,25 @@ body::before {
   }
 }
 
-/* PC 화면에서만 서비스 카드가 한 줄로 이어져 흘러갑니다. */
+/* PC 화면에서만 서비스 카드가 한 줄로 이어져 흘러갑니다. 가운데 영역에 4개씩 보입니다. */
 @media (min-width: 1024px) {
   .marquee {
-    width: 100vw;
-    margin-left: calc(50% - 50vw);
+    --marquee-width: min(84.5rem, 100vw - 5rem);
+    /* 가장자리 마스크 때문에 카드의 배경 흐림이 꺼지므로, 바탕을 진하게 해 글자를 읽기 쉽게 합니다. */
+    --glass: rgb(255 248 241 / 0.9);
+    --glass-hover: rgb(255 252 249 / 0.96);
+    container-type: inline-size;
+    width: var(--marquee-width);
+    margin-left: calc(50% - var(--marquee-width) / 2);
     padding-block: 1rem 2rem;
     overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 1.5rem calc(100% - 1.5rem), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 1.5rem calc(100% - 1.5rem), transparent);
+  }
+
+  .dark .marquee {
+    --glass: rgb(62 42 34 / 0.92);
+    --glass-hover: rgb(74 51 42 / 0.96);
   }
 
   .marquee-track {
@@ -152,12 +162,16 @@ body::before {
   .marquee-copy {
     display: flex;
     flex-shrink: 0;
-    justify-content: space-around;
-    min-width: 100vw;
     max-width: none;
     gap: 1.5rem;
     margin: 0;
     padding-right: 1.5rem;
+  }
+
+  /* 카드 4개와 사이 간격 3개(1.5rem씩)가 영역을 꼭 채웁니다. */
+  .marquee-group > li {
+    flex: none;
+    width: calc((100cqw - 4.5rem) / 4);
   }
 
   .marquee:has(:focus-visible) .marquee-track {
@@ -179,10 +193,6 @@ body::before {
 
   .marquee-track {
     animation: none;
-  }
-
-  .marquee-group {
-    padding-left: 1.5rem;
   }
 
   .marquee-copy {
