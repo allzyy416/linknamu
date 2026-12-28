@@ -6,11 +6,15 @@ export type LinkItem = {
   url: string;
 };
 
-export type ServiceItem = LinkItem & {
+export type ServiceItem = Omit<LinkItem, "url"> & {
   description: string;
   /** 1440x900 화면 캡처. 실제 데이터가 보이지 않는 예시 화면만 넣으세요. */
   image: string;
-};
+} & (
+    | { url: string; notice?: undefined }
+    /** 아직 공개하지 않은 서비스. 누르면 이동하지 않고 이 문구를 알립니다. */
+    | { url?: undefined; notice: string }
+  );
 
 export const profile = {
   name: "gyeseong",
@@ -79,6 +83,14 @@ export const services: ServiceItem[] = [
       "비트코인·이더리움 선물의 지표를 분석하고 모의투자로 전략을 시험하는 개인용 서비스 (로그인 필요)",
     url: "https://future.allzyy.com",
     image: "/services/future.png",
+  },
+  {
+    id: "bestsearch",
+    title: "Best Search",
+    description:
+      "내 PC의 문서와 노트, 코드를 파일 이름과 본문으로 한 번에 찾는 윈도우용 검색 프로그램",
+    notice: "설치파일은 공개 전입니다.",
+    image: "/services/bestsearch.png",
   },
 ];
 

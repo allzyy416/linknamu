@@ -124,6 +124,31 @@ body::before {
     }
   }
 
+  .notice {
+    color: var(--foreground);
+    background: #fff8f1;
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--photo-shadow);
+  }
+
+  .dark .notice {
+    background: #3e2a22;
+  }
+
+  .notice::backdrop {
+    background: rgb(30 18 12 / 0.45);
+  }
+
+  .notice-button {
+    color: #fff8f1;
+    background: #b4532a;
+  }
+
+  .notice-button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
   .photo {
     box-shadow:
       0 0 0 5px var(--photo-ring),
@@ -155,7 +180,7 @@ body::before {
   .marquee-track {
     display: flex;
     width: max-content;
-    animation: marquee 60s linear infinite;
+    animation: marquee 70s linear infinite;
   }
 
   .marquee-group,
