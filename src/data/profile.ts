@@ -48,6 +48,38 @@ export const services: ServiceItem[] = [
     url: "https://nm.3134.kr",
     image: "/services/netmap.png",
   },
+  {
+    id: "board",
+    title: "ALLZYY Stock",
+    description:
+      "국내외 주식 시세와 주요 지수, 업종 지도, 최신 뉴스를 한 화면에서 보는 주식 정보 서비스",
+    url: "https://board.allzyy.com",
+    image: "/services/board.png",
+  },
+  {
+    id: "lotto",
+    title: "ALLZYY Lotto",
+    description:
+      "로또 6/45와 연금복권의 지난 회차 통계를 살펴보고, 기준을 골라 번호를 만드는 서비스",
+    url: "https://lotto.allzyy.com",
+    image: "/services/lotto.png",
+  },
+  {
+    id: "trading",
+    title: "ALLZYY Coin",
+    description:
+      "코인 실시간 시세와 매매 기록, 자산 흐름을 보여 주는 개인용 대시보드 (로그인 필요)",
+    url: "https://trading.allzyy.com",
+    image: "/services/trading.png",
+  },
+  {
+    id: "future",
+    title: "ALLZYY Futures",
+    description:
+      "비트코인·이더리움 선물의 지표를 분석하고 모의투자로 전략을 시험하는 개인용 서비스 (로그인 필요)",
+    url: "https://future.allzyy.com",
+    image: "/services/future.png",
+  },
 ];
 
 /** 클릭 수를 세는 모든 항목의 id. */

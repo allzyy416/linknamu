@@ -31,8 +31,8 @@ export default function LinkList({ links, services }: LinkListProps) {
         ))}
       </ul>
       <section aria-labelledby="services-title">
-        <h2 id="services-title" className="text-center text-xl font-bold">
-          내가 만든 서비스
+        <h2 id="services-title" lang="en" className="text-center text-xl font-bold">
+          My Work
         </h2>
         <ul className="mx-auto mt-6 grid max-w-md gap-6 md:max-w-none md:grid-cols-2">
           {services.map((service) => (
