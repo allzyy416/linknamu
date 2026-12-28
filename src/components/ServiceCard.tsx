@@ -7,7 +7,6 @@ import ClickCount from "./ClickCount";
 
 type ServiceCardProps = ServiceItem & {
   clicks: number;
-  tabIndex?: number;
   onNotice: (title: string, notice: string) => void;
 };
 
@@ -22,7 +21,6 @@ export default function ServiceCard({
   notice,
   image,
   clicks,
-  tabIndex,
   onNotice,
 }: ServiceCardProps) {
   const track = trackClick(id);
@@ -55,7 +53,6 @@ export default function ServiceCard({
     return (
       <button
         type="button"
-        tabIndex={tabIndex}
         aria-haspopup="dialog"
         onClick={() => {
           track.onClick();
@@ -73,7 +70,6 @@ export default function ServiceCard({
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      tabIndex={tabIndex}
       {...track}
       className={cardClass}
     >

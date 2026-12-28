@@ -156,77 +156,11 @@ body::before {
   }
 }
 
-/* PC 화면에서만 서비스 카드가 한 줄로 이어져 흘러갑니다. 가운데 영역에 4개씩 보입니다. */
+/* PC에서는 카드 3개가 들어가도록 서비스 영역만 본문보다 넓게 펼칩니다. */
 @media (min-width: 1024px) {
-  .marquee {
-    --marquee-width: min(84.5rem, 100vw - 5rem);
-    /* 가장자리 마스크 때문에 카드의 배경 흐림이 꺼지므로, 바탕을 진하게 해 글자를 읽기 쉽게 합니다. */
-    --glass: rgb(255 248 241 / 0.9);
-    --glass-hover: rgb(255 252 249 / 0.96);
-    container-type: inline-size;
-    width: var(--marquee-width);
-    margin-left: calc(50% - var(--marquee-width) / 2);
-    padding-block: 1rem 2rem;
-    overflow: hidden;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 1.5rem calc(100% - 1.5rem), transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 1.5rem calc(100% - 1.5rem), transparent);
-  }
-
-  .dark .marquee {
-    --glass: rgb(62 42 34 / 0.92);
-    --glass-hover: rgb(74 51 42 / 0.96);
-  }
-
-  .marquee-track {
-    display: flex;
-    width: max-content;
-    animation: marquee 45s linear infinite;
-  }
-
-  .marquee-group,
-  .marquee-copy {
-    display: flex;
-    flex-shrink: 0;
-    max-width: none;
-    gap: 1.5rem;
-    margin: 0;
-    padding-right: 1.5rem;
-  }
-
-  /* 카드 4개와 사이 간격 3개(1.5rem씩)가 영역을 꼭 채웁니다. */
-  .marquee-group > li {
-    flex: none;
-    width: calc((100cqw - 4.5rem) / 4);
-  }
-
-  .marquee:has(:focus-visible) .marquee-track {
-    animation-play-state: paused;
-  }
-}
-
-@media (min-width: 1024px) and (hover: hover) {
-  .marquee:hover .marquee-track {
-    animation-play-state: paused;
-  }
-}
-
-/* 움직임 줄이기를 켠 기기에서는 멈춘 채 옆으로 넘겨 봅니다. */
-@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
-  .marquee {
-    overflow-x: auto;
-  }
-
-  .marquee-track {
-    animation: none;
-  }
-
-  .marquee-copy {
-    display: none;
-  }
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
+  .service-grid {
+    --grid-width: min(66rem, 100vw - 5rem);
+    width: var(--grid-width);
+    margin-left: calc(50% - var(--grid-width) / 2);
   }
 }

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import type { LinkItem, ServiceItem } from "@/data/profile";
 import LinkCard from "./LinkCard";
-import ServiceMarquee from "./ServiceMarquee";
+import ServiceGrid from "./ServiceGrid";
 
 type LinkListProps = { links: LinkItem[]; services: ServiceItem[] };
 
@@ -34,7 +34,7 @@ export default function LinkList({ links, services }: LinkListProps) {
         <h2 id="services-title" lang="en" className="text-center text-xl font-bold">
           My Work
         </h2>
-        <ServiceMarquee services={services} clicks={clicks} />
+        <ServiceGrid services={services} clicks={clicks} />
       </section>
     </>
   );
