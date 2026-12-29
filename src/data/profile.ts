@@ -10,9 +10,10 @@ export type ServiceItem = Omit<LinkItem, "url"> & {
   /** 1440x900 화면 캡처. 실제 데이터가 보이지 않는 예시 화면만 넣으세요. */
   image: string;
 } & (
-    | { url: string; notice?: undefined }
+    /** demo: 로그인 없이 둘러보는 데모로 연결할 때. 주소는 이 사이트 안의 /demo/… 입니다. */
+    | { url: string; demo?: true; notice?: undefined }
     /** 아직 공개하지 않은 서비스. 누르면 이동하지 않고 이 문구를 알립니다. */
-    | { url?: undefined; notice: string }
+    | { url?: undefined; demo?: undefined; notice: string }
   );
 
 export const profile = {
@@ -40,7 +41,8 @@ export const services: ServiceItem[] = [
     title: "taevis-ToDo",
     description:
       "1년 목표와 주간 계획, 오늘 할 일을 하나로 잇고 진행률까지 보여 주는 할 일 관리 서비스",
-    url: "https://todo.3134.kr",
+    url: "/demo/todo",
+    demo: true,
     image: "/services/todo.png",
   },
   {
@@ -48,7 +50,8 @@ export const services: ServiceItem[] = [
     title: "NetMap Studio",
     description:
       "네트워크 구성도를 끌어다 놓아 그리고, IP와 포트를 한 번에 찾는 구성도 관리 서비스",
-    url: "https://nm.3134.kr",
+    url: "/demo/nm/",
+    demo: true,
     image: "/services/netmap.png",
   },
   {
@@ -71,16 +74,18 @@ export const services: ServiceItem[] = [
     id: "trading",
     title: "ALLZYY Coin",
     description:
-      "코인 실시간 시세와 매매 기록, 자산 흐름을 보여 주는 개인용 대시보드 (로그인 필요)",
-    url: "https://trading.allzyy.com",
+      "코인 실시간 시세와 매매 기록, 자산 흐름을 한눈에 보여 주는 자동매매 대시보드",
+    url: "/demo/trading/",
+    demo: true,
     image: "/services/trading-2.png",
   },
   {
     id: "future",
     title: "ALLZYY Futures",
     description:
-      "비트코인·이더리움 선물의 지표를 분석하고 모의투자로 전략을 시험하는 개인용 서비스 (로그인 필요)",
-    url: "https://future.allzyy.com",
+      "비트코인·이더리움 선물의 지표를 분석하고 모의투자로 전략을 시험하는 서비스",
+    url: "/demo/future",
+    demo: true,
     image: "/services/future-2.png",
   },
   {

@@ -18,12 +18,18 @@ export default function ServiceCard({
   title,
   description,
   url,
+  demo,
   notice,
   image,
   clicks,
   onNotice,
 }: ServiceCardProps) {
   const track = trackClick(id);
+  const address = demo
+    ? "로그인 없이 데모 보기"
+    : url
+      ? new URL(url).host
+      : "공개 준비 중";
   const content = (
     <>
       <Image
@@ -38,7 +44,7 @@ export default function ServiceCard({
         <span className="min-w-0 flex-1">
           <span className="block font-semibold">{title}</span>
           <span className="block text-sm font-medium text-accent">
-            {url ? new URL(url).host : "공개 준비 중"}
+            {address}
           </span>
         </span>
         <ClickCount clicks={clicks} className="shrink-0" />
