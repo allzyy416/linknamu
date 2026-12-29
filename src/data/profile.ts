@@ -5,15 +5,23 @@ export type LinkItem = {
   url: string;
 };
 
+export type Download = {
+  /** public 폴더 안의 파일. 새 버전은 파일 이름도 바꿔야 옛 파일이 내려가지 않습니다. */
+  file: string;
+  info: string;
+  /** 내려받기 전에 보여 주는 이용 안내. */
+  terms: string[];
+};
+
 export type ServiceItem = Omit<LinkItem, "url"> & {
   description: string;
   /** 1440x900 화면 캡처. 실제 데이터가 보이지 않는 예시 화면만 넣으세요. */
   image: string;
 } & (
     /** demo: 로그인 없이 둘러보는 데모로 연결할 때. 주소는 이 사이트 안의 /demo/… 입니다. */
-    | { url: string; demo?: true; notice?: undefined }
-    /** 아직 공개하지 않은 서비스. 누르면 이동하지 않고 이 문구를 알립니다. */
-    | { url?: undefined; demo?: undefined; notice: string }
+    | { url: string; demo?: true; download?: undefined }
+    /** 내려받는 프로그램. 누르면 이용 안내를 먼저 보여 줍니다. */
+    | { url?: undefined; demo?: undefined; download: Download }
   );
 
 export const profile = {
@@ -93,7 +101,17 @@ export const services: ServiceItem[] = [
     title: "Best Search",
     description:
       "내 PC의 문서와 노트, 코드를 파일 이름과 본문으로 한 번에 찾는 윈도우용 검색 프로그램",
-    notice: "설치파일은 공개 전입니다.",
+    download: {
+      file: "/downloads/BestSearch-Setup-1.0.1.zip",
+      info: "버전 1.0.1 · 윈도우 10·11(64비트) · ZIP 20MB · 설치 안내 PDF 포함",
+      terms: [
+        "개인이 만들어 있는 그대로 제공하는 프로그램입니다. 오류가 없다거나 검색 결과가 정확하고 빠짐없다고 보증하지 않습니다.",
+        "설치와 사용에 따른 판단과 책임은 사용자에게 있습니다. 자료 손실이나 PC 오류 등으로 생긴 손해에 대해 제작자는 법이 허용하는 범위에서 책임을 지지 않습니다.",
+        "중요한 자료는 미리 백업하고, 회사나 기관의 PC에서는 보안 담당자의 확인을 받은 뒤 설치하세요.",
+        "검색용 색인에는 문서 본문이 암호화되지 않은 채 내 PC에 저장됩니다. 여러 사람이 함께 쓰는 PC에는 설치하지 마세요.",
+        "코드 서명을 하지 않아 윈도우 경고창이 나올 수 있습니다. ZIP 안의 설치 안내를 먼저 읽어 주세요.",
+      ],
+    },
     image: "/services/bestsearch.png",
   },
 ];

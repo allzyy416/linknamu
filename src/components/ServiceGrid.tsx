@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { ServiceItem } from "@/data/profile";
-import NoticeDialog, { type Notice } from "./NoticeDialog";
+import DownloadDialog, { type DownloadItem } from "./DownloadDialog";
 import ServiceCard from "./ServiceCard";
 
 type ServiceGridProps = {
@@ -12,7 +12,7 @@ type ServiceGridProps = {
 
 /** 휴대폰은 한 줄에 1개, 태블릿은 2개, PC에서는 3개씩 놓습니다. */
 export default function ServiceGrid({ services, clicks }: ServiceGridProps) {
-  const [notice, setNotice] = useState<Notice | null>(null);
+  const [download, setDownload] = useState<DownloadItem | null>(null);
 
   return (
     <>
@@ -22,12 +22,12 @@ export default function ServiceGrid({ services, clicks }: ServiceGridProps) {
             <ServiceCard
               {...service}
               clicks={clicks[service.id] ?? 0}
-              onNotice={(title, message) => setNotice({ title, message })}
+              onDownload={setDownload}
             />
           </li>
         ))}
       </ul>
-      <NoticeDialog notice={notice} onClose={() => setNotice(null)} />
+      <DownloadDialog item={download} onClose={() => setDownload(null)} />
     </>
   );
 }

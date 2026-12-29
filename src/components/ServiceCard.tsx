@@ -4,10 +4,11 @@ import Image from "next/image";
 import type { ServiceItem } from "@/data/profile";
 import { trackClick } from "@/lib/track-click";
 import ClickCount from "./ClickCount";
+import type { DownloadItem } from "./DownloadDialog";
 
 type ServiceCardProps = ServiceItem & {
   clicks: number;
-  onNotice: (title: string, notice: string) => void;
+  onDownload: (item: DownloadItem) => void;
 };
 
 const cardClass =
@@ -19,17 +20,17 @@ export default function ServiceCard({
   description,
   url,
   demo,
-  notice,
+  download,
   image,
   clicks,
-  onNotice,
+  onDownload,
 }: ServiceCardProps) {
   const track = trackClick(id);
   const address = demo
     ? "로그인 없이 데모 보기"
     : url
       ? new URL(url).host
-      : "공개 준비 중";
+      : "윈도우용 다운로드";
   const content = (
     <>
       <Image
@@ -55,14 +56,14 @@ export default function ServiceCard({
     </>
   );
 
-  if (notice !== undefined) {
+  if (download) {
     return (
       <button
         type="button"
         aria-haspopup="dialog"
         onClick={() => {
           track.onClick();
-          onNotice(title, notice);
+          onDownload({ title, ...download });
         }}
         className={cardClass}
       >
