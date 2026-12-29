@@ -41,7 +41,7 @@ export const services: ServiceItem[] = [
     title: "taevis-ToDo",
     description:
       "1년 목표와 주간 계획, 오늘 할 일을 하나로 잇고 진행률까지 보여 주는 할 일 관리 서비스",
-    url: "/demo/todo",
+    url: "/demo/todo/day",
     demo: true,
     image: "/services/todo.png",
   },
@@ -84,7 +84,7 @@ export const services: ServiceItem[] = [
     title: "ALLZYY Futures",
     description:
       "비트코인·이더리움 선물의 지표를 분석하고 모의투자로 전략을 시험하는 서비스",
-    url: "/demo/future",
+    url: "/demo/future/dashboard",
     demo: true,
     image: "/services/future-2.png",
   },
