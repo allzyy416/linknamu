@@ -106,6 +106,14 @@ export const services: ServiceItem[] = [
     image: "/services/eng.png",
   },
   {
+    id: "serverpulse",
+    title: "ServerPulse",
+    description:
+      "서버와 서비스의 상태, 응답 시간, 오류, 공격 시도를 한 화면에서 살피는 서버 모니터링 서비스",
+    url: "https://scan.3134.kr",
+    image: "/services/serverpulse.png",
+  },
+  {
     id: "bestsearch",
     title: "Best Search",
     description:
