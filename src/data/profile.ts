@@ -97,6 +97,15 @@ export const services: ServiceItem[] = [
     image: "/services/future-2.png",
   },
   {
+    id: "eng",
+    title: "계은유태 외국인과 대화하기",
+    description:
+      "대화를 듣고 모르는 단어는 눌러서 뜻을 보고, 퀴즈와 복습으로 익히는 온 가족 영어 학습 서비스",
+    url: "/demo/eng",
+    demo: true,
+    image: "/services/eng.png",
+  },
+  {
     id: "bestsearch",
     title: "Best Search",
     description:
