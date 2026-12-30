@@ -63,40 +63,6 @@ export const services: ServiceItem[] = [
     image: "/services/netmap.png",
   },
   {
-    id: "board",
-    title: "ALLZYY Stock",
-    description:
-      "국내외 주식 시세와 주요 지수, 업종 지도, 최신 뉴스를 한 화면에서 보는 주식 정보 서비스",
-    url: "https://board.allzyy.com",
-    image: "/services/board-2.png",
-  },
-  {
-    id: "lotto",
-    title: "ALLZYY Lotto",
-    description:
-      "로또 6/45와 연금복권의 지난 회차 통계를 살펴보고, 기준을 골라 번호를 만드는 서비스",
-    url: "https://lotto.allzyy.com",
-    image: "/services/lotto-2.png",
-  },
-  {
-    id: "trading",
-    title: "ALLZYY Coin",
-    description:
-      "코인 실시간 시세와 매매 기록, 자산 흐름을 한눈에 보여 주는 자동매매 대시보드",
-    url: "/demo/trading/",
-    demo: true,
-    image: "/services/trading-2.png",
-  },
-  {
-    id: "future",
-    title: "ALLZYY Futures",
-    description:
-      "비트코인·이더리움 선물의 지표를 분석하고 모의투자로 전략을 시험하는 서비스",
-    url: "/demo/future/dashboard",
-    demo: true,
-    image: "/services/future-2.png",
-  },
-  {
     id: "eng",
     title: "계은유태 외국인과 대화하기",
     description:
@@ -131,6 +97,40 @@ export const services: ServiceItem[] = [
       ],
     },
     image: "/services/bestsearch.png",
+  },
+  {
+    id: "board",
+    title: "ALLZYY Stock",
+    description:
+      "국내외 주식 시세와 주요 지수, 업종 지도, 최신 뉴스를 한 화면에서 보는 주식 정보 서비스",
+    url: "https://board.allzyy.com",
+    image: "/services/board-2.png",
+  },
+  {
+    id: "lotto",
+    title: "ALLZYY Lotto",
+    description:
+      "로또 6/45와 연금복권의 지난 회차 통계를 살펴보고, 기준을 골라 번호를 만드는 서비스",
+    url: "https://lotto.allzyy.com",
+    image: "/services/lotto-2.png",
+  },
+  {
+    id: "trading",
+    title: "ALLZYY Coin",
+    description:
+      "코인 실시간 시세와 매매 기록, 자산 흐름을 한눈에 보여 주는 자동매매 대시보드",
+    url: "/demo/trading/",
+    demo: true,
+    image: "/services/trading-2.png",
+  },
+  {
+    id: "future",
+    title: "ALLZYY Futures",
+    description:
+      "비트코인·이더리움 선물의 지표를 분석하고 모의투자로 전략을 시험하는 서비스",
+    url: "/demo/future/dashboard",
+    demo: true,
+    image: "/services/future-2.png",
   },
 ];
 
