@@ -13,14 +13,23 @@ export type Download = {
   terms: string[];
 };
 
+/** 카드를 누르면 뜨는 소개 창의 내용. */
+export type Intro = {
+  summary: string;
+  features: string[];
+  stack: string[];
+  database: string;
+};
+
 export type ServiceItem = Omit<LinkItem, "url"> & {
   description: string;
   /** 1440x900 화면 캡처. 실제 데이터가 보이지 않는 예시 화면만 넣으세요. */
   image: string;
+  intro: Intro;
 } & (
     /** demo: 로그인 없이 둘러보는 데모로 연결할 때. 주소는 이 사이트 안의 /demo/… 입니다. */
     | { url: string; demo?: true; download?: undefined }
-    /** 내려받는 프로그램. 누르면 이용 안내를 먼저 보여 줍니다. */
+    /** 내려받는 프로그램. 소개 창에 이용 안내를 함께 보여 줍니다. */
     | { url?: undefined; demo?: undefined; download: Download }
   );
 
@@ -46,43 +55,122 @@ export const links: LinkItem[] = [
 export const services: ServiceItem[] = [
   {
     id: "todo",
-    title: "taevis-ToDo",
+    title: "ToDo 업무계획 관리 시스템",
     description:
       "1년 목표와 주간 계획, 오늘 할 일을 하나로 잇고 진행률까지 보여 주는 할 일 관리 서비스",
     url: "/demo/todo/day",
     demo: true,
     image: "/services/todo.png",
+    intro: {
+      summary:
+        "1년 목표, 주간 계획, 오늘 할 일이 따로 놀지 않도록 하나로 이은 개인 업무계획 서비스입니다. 할 일의 상태만 바꾸면 주간 계획과 1년 목표의 진행률이 저절로 따라 바뀝니다.",
+      features: [
+        "1년 목표 → 주간 계획 → 할 일을 연결해 일·주·년 화면으로 보기",
+        "할 일 카드를 끌어 옮겨 상태를 바꾸는 보드",
+        "주간 진행률 자동 계산, 프로젝트별 D-day",
+        "구글 캘린더 일정 연동, 오늘 날씨, 다크모드",
+      ],
+      stack: [
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
+        "Tailwind CSS 4",
+        "TanStack Query",
+        "dnd-kit",
+        "Zod",
+      ],
+      database: "MongoDB",
+    },
   },
   {
     id: "netmap",
-    title: "NetMap Studio",
+    title: "NetMap 네트워크 구성도 관리 시스템",
     description:
       "네트워크 구성도를 끌어다 놓아 그리고, IP와 포트를 한 번에 찾는 구성도 관리 서비스",
     url: "/demo/nm/",
     demo: true,
     image: "/services/netmap.png",
+    intro: {
+      summary:
+        "네트워크 구성도를 여러 명이 함께 그리고, 지금 상태와 맞는지 확인하며 관리하는 서비스입니다. 그림에 그친 구성도가 아니라 자산과 포트를 찾을 수 있는 대장으로 쓸 수 있습니다.",
+      features: [
+        "장비를 끌어다 놓아 구성도 작성, 버전 기록",
+        "IP·자산·포트 통합 검색",
+        "검토 요청과 확인, 유효기간으로 최신 상태 관리",
+        "망별 권한, 감사 로그, 확인 증적 내려받기",
+      ],
+      stack: [
+        "React 19",
+        "TypeScript",
+        "Vite",
+        "React Flow",
+        "Zustand",
+        "Node.js",
+        "Fastify",
+      ],
+      database: "SQLite",
+    },
   },
   {
     id: "eng",
-    title: "계은유태 외국인과 대화하기",
+    title: "영어학습 서비스",
     description:
       "대화를 듣고 모르는 단어는 눌러서 뜻을 보고, 퀴즈와 복습으로 익히는 온 가족 영어 학습 서비스",
     url: "/demo/eng",
     demo: true,
     image: "/services/eng.png",
+    intro: {
+      summary:
+        "상황별 영어 대화를 듣고, 모르는 단어를 눌러 뜻을 보고, 퀴즈와 복습으로 익히는 온 가족 영어 학습 서비스입니다. 틀린 문제와 저장한 단어는 잊을 때쯤 복습으로 다시 나옵니다.",
+      features: [
+        "상황별 대화 레슨과 영어 음성 듣기",
+        "단어·숙어를 누르면 뜻, 발음기호, 예문 표시",
+        "미니 퀴즈와 주간 시험, 단어장",
+        "1·3·7·14·30일 간격 복습, 학습량 통계",
+      ],
+      stack: [
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
+        "ElevenLabs 음성",
+        "OpenAI API",
+      ],
+      database: "SQLite",
+    },
   },
   {
     id: "serverpulse",
-    title: "ServerPulse",
+    title: "서버 모니터링 시스템",
     description:
       "서버와 서비스의 상태, 응답 시간, 오류, 공격 시도를 한 화면에서 살피는 서버 모니터링 서비스",
     url: "/demo/scan",
     demo: true,
     image: "/services/serverpulse.png",
+    intro: {
+      summary:
+        "서버와 여러 서비스가 지금 괜찮은지 한 화면에서 살피는 모니터링 시스템입니다. 느려지거나 오류가 늘어난 때를 누르면 그 시점의 배포, 오류, 공격 시도를 함께 보며 원인을 찾을 수 있습니다.",
+      features: [
+        "TPS, 응답 시간, 동시 사용자, 서버 자원 실시간 대시보드",
+        "오류 모아 보기와 이상 징후 알림",
+        "사이트별 방문자 통계",
+        "SSH·웹 공격 의심 탐지, 통합 타임라인",
+      ],
+      stack: [
+        "Python",
+        "FastAPI",
+        "React 19",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS 4",
+        "ECharts",
+        "SSE",
+      ],
+      database: "PostgreSQL",
+    },
   },
   {
     id: "bestsearch",
-    title: "Best Search",
+    title: "Best Search 내 PC 파일탐색기",
     description:
       "내 PC의 문서와 노트, 코드를 파일 이름과 본문으로 한 번에 찾는 윈도우용 검색 프로그램",
     download: {
@@ -97,40 +185,134 @@ export const services: ServiceItem[] = [
       ],
     },
     image: "/services/bestsearch.png",
+    intro: {
+      summary:
+        "내 PC에 흩어진 문서와 노트, 코드를 파일 이름과 본문으로 한 번에 찾는 윈도우용 프로그램입니다. 색인과 검색을 모두 내 PC 안에서 처리하고, 원본 파일은 읽기만 합니다.",
+      features: [
+        "한글, 워드, 엑셀, 파워포인트, PDF 본문 검색",
+        "스캔한 PDF도 글자 인식(OCR)으로 검색",
+        "파일이 바뀌면 몇 초 안에 자동으로 다시 색인",
+        "Ctrl+Alt+F로 검색창 열기, 폴더별 제외 조건",
+      ],
+      stack: [
+        "Python",
+        "NumPy",
+        "watchdog",
+        "Windows OCR",
+        "PyInstaller",
+        "NSIS",
+      ],
+      database: "SQLite (내 PC에 저장)",
+    },
   },
   {
     id: "board",
-    title: "ALLZYY Stock",
+    title: "Stock 주식시장정보",
     description:
       "국내외 주식 시세와 주요 지수, 업종 지도, 최신 뉴스를 한 화면에서 보는 주식 정보 서비스",
     url: "https://board.allzyy.com",
     image: "/services/board-2.png",
+    intro: {
+      summary:
+        "국내외 주식시장의 흐름을 한 화면에서 보는 주식 정보 서비스입니다. 주요 지수부터 업종 지도, 종목 차트, 뉴스와 증권사 리포트까지 이어서 살펴볼 수 있습니다.",
+      features: [
+        "국내외 주요 지수와 종목 시세",
+        "시가총액 크기로 보는 업종 지도",
+        "캔들·이동평균 차트와 종목 비교",
+        "최신 뉴스, 증권사 리포트, 관심 종목",
+      ],
+      stack: [
+        "Java",
+        "Servlet · JSP",
+        "Tomcat 9",
+        "ECharts",
+        "SortableJS",
+        "Maven",
+      ],
+      database: "사용하지 않음 (외부 시세를 실시간으로 조회)",
+    },
   },
   {
     id: "lotto",
-    title: "ALLZYY Lotto",
+    title: "Lotto 로또 및 연금복권 통계 및 번호추천",
     description:
       "로또 6/45와 연금복권의 지난 회차 통계를 살펴보고, 기준을 골라 번호를 만드는 서비스",
     url: "https://lotto.allzyy.com",
     image: "/services/lotto-2.png",
+    intro: {
+      summary:
+        "로또 6/45와 연금복권의 지난 당첨 번호를 통계로 살펴보고, 고른 기준에 맞춰 번호를 만드는 서비스입니다. 통계는 참고용이며 당첨을 보장하지 않습니다.",
+      features: [
+        "번호별 출현 빈도와 최근 추세",
+        "연금복권 조·자리별 출현 통계",
+        "기준을 골라 번호 조합 만들기",
+        "저장한 번호와 실제 당첨 결과 비교",
+      ],
+      stack: [
+        "React 19",
+        "TypeScript",
+        "Vite",
+      ],
+      database: "사용하지 않음 (저장한 번호는 브라우저에 보관)",
+    },
   },
   {
     id: "trading",
-    title: "ALLZYY Coin",
+    title: "Coin 코인 현물 자동매매",
     description:
       "코인 실시간 시세와 매매 기록, 자산 흐름을 한눈에 보여 주는 자동매매 대시보드",
     url: "/demo/trading/",
     demo: true,
     image: "/services/trading-2.png",
+    intro: {
+      summary:
+        "시세와 지표를 AI가 분석해 코인 현물을 사고파는 자동매매 프로그램과, 그 결과를 살펴보는 대시보드입니다. 데모는 예시 데이터로 움직이며 실제 주문을 내지 않습니다.",
+      features: [
+        "실시간 시세 차트와 매매 시점 표시",
+        "AI 매매 판단과 텔레그램 승인",
+        "단계별 손절·익절 관리",
+        "거래 내역, 자산 흐름, 매매 일지",
+      ],
+      stack: [
+        "Python",
+        "Streamlit",
+        "Plotly",
+        "pandas",
+        "OpenAI API",
+        "빗썸 API",
+      ],
+      database: "SQLite",
+    },
   },
   {
     id: "future",
-    title: "ALLZYY Futures",
+    title: "Futures 코인 선물 자동매매",
     description:
       "비트코인·이더리움 선물의 지표를 분석하고 모의투자로 전략을 시험하는 서비스",
     url: "/demo/future/dashboard",
     demo: true,
     image: "/services/future-2.png",
+    intro: {
+      summary:
+        "비트코인·이더리움 선물의 지표를 분석해 매매 신호를 만들고, 신호에 따라 자동으로 진입하고 청산하는 서비스입니다. 모의투자로 전략을 먼저 시험할 수 있고, 데모는 예시 데이터로만 움직입니다.",
+      features: [
+        "이동평균·MACD·볼린저 밴드로 매매 신호 생성",
+        "지표 규칙과 AI 판단 중 선택",
+        "모의투자, 손절·익절, 하루 최대 손실 한도",
+        "안정·균형·공격 매매 성향, 긴급 정지",
+      ],
+      stack: [
+        "Next.js 14",
+        "React 18",
+        "TypeScript",
+        "Tailwind CSS",
+        "Lightweight Charts",
+        "Python",
+        "FastAPI",
+        "바이낸스 API",
+      ],
+      database: "SQLite",
+    },
   },
 ];
 

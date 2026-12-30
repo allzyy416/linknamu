@@ -144,6 +144,22 @@ body::before {
     background: #b4532a;
   }
 
+  .notice-tag {
+    border: 1px solid rgb(180 83 42 / 0.35);
+  }
+
+  .dark .notice-tag {
+    border-color: rgb(255 180 138 / 0.4);
+  }
+
+  .notice-section {
+    border-top: 1px solid rgb(180 83 42 / 0.2);
+  }
+
+  .dark .notice-section {
+    border-color: rgb(255 180 138 / 0.22);
+  }
+
   .notice-cancel {
     border: 1px solid currentColor;
   }
