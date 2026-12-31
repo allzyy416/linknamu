@@ -55,7 +55,7 @@ export const links: LinkItem[] = [
 export const services: ServiceItem[] = [
   {
     id: "todo",
-    title: "ToDo 업무계획 관리 시스템",
+    title: "ToDo 업무-일상 관리",
     description:
       "목표와 할 일을 하나로 잇고, 독서·영화·게임·단어장·여행까지 기록하는 개인 관리 서비스",
     url: "/demo/todo/day",
@@ -87,7 +87,7 @@ export const services: ServiceItem[] = [
   },
   {
     id: "netmap",
-    title: "NetMap 네트워크 구성도 관리 시스템",
+    title: "NetMap 네트워크 구성도 관리",
     description:
       "네트워크 구성도를 끌어다 놓아 그리고, IP와 포트를 한 번에 찾는 구성도 관리 서비스",
     url: "/demo/nm/",
