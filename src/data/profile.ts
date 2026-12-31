@@ -142,6 +142,32 @@ export const services: ServiceItem[] = [
     },
   },
   {
+    id: "jpn",
+    title: "일본어학습 서비스",
+    description:
+      "히라가나를 듣고 획순대로 따라 쓰고, 단어와 퀴즈, 복습으로 익히는 온 가족 일본어 학습 서비스",
+    url: "/demo/jpn",
+    demo: true,
+    image: "/services/jpn.png",
+    intro: {
+      summary:
+        "일본어를 처음 배우는 사람이 히라가나부터 차근차근 익히는 온 가족 일본어 학습 서비스입니다. 한 행씩 보고, 듣고, 써 보고, 배운 글자로만 된 단어를 읽습니다. 배운 글자는 잊을 때쯤 복습으로 다시 나옵니다.",
+      features: [
+        "기본 46자부터 탁음, 요음, 작은 っ까지 17개 수업",
+        "획순 애니메이션과 손가락·마우스로 따라 쓰기",
+        "일본어 음성 듣기, 헷갈리는 글자 구별하기, 확인 퀴즈",
+        "1·3·7·14·30일 간격 복습, 글자표, 학습량 통계",
+      ],
+      stack: [
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
+        "ElevenLabs 음성",
+      ],
+      database: "SQLite",
+    },
+  },
+  {
     id: "serverpulse",
     title: "서버 모니터링 시스템",
     description:
