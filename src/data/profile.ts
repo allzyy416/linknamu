@@ -168,6 +168,36 @@ export const services: ServiceItem[] = [
     },
   },
   {
+    id: "insure",
+    title: "챙김 집안 대소사 관리",
+    description:
+      "보험과 건강, 관리비, 세금, 가계부, 대출, 가족 일정까지 집안일을 한곳에서 챙기는 가족 관리 서비스",
+    url: "/demo/insure",
+    demo: true,
+    image: "/services/insure.png",
+    intro: {
+      summary:
+        "흩어져 있는 집안의 보험, 건강, 돈, 일정을 가족이 함께 관리하는 서비스입니다. 증권이나 고지서를 찍어 올리면 내용을 읽어 채워 주고, 이번 달에 나갈 돈과 할 일을 첫 화면에 모아 보여 줍니다. 데모는 지어낸 가족의 예시 자료로 움직이며 입력한 내용을 저장하지 않습니다.",
+      features: [
+        "보험 증권·검진 결과지·관리비 명세서를 기기 안에서 글자 인식(OCR)",
+        "가족별 보장 현황 비교, 보험금 청구 진행과 시효 관리",
+        "건강검진·인바디·혈압·혈당 추이와 정상 범위 표시",
+        "관리비, 세금, 가계부, 투자, 예금, 대출 현황과 가족 일정",
+        "패스키 로그인, 자료 암호화, 가족별 메뉴 권한",
+      ],
+      stack: [
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
+        "Tailwind CSS 4",
+        "Recharts",
+        "Tesseract.js",
+        "WebAuthn",
+      ],
+      database: "SQLite",
+    },
+  },
+  {
     id: "serverpulse",
     title: "서버 모니터링 시스템",
     description:
