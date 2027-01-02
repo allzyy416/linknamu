@@ -60,7 +60,7 @@ export const services: ServiceItem[] = [
       "목표와 할 일을 하나로 잇고, 독서·영화·게임·단어장·여행까지 기록하는 개인 관리 서비스",
     url: "/demo/todo/day",
     demo: true,
-    image: "/services/todo-2.png",
+    image: "/services/todo-3.png",
     intro: {
       summary:
         "1년 목표, 주간 계획, 오늘 할 일이 따로 놀지 않도록 하나로 이은 개인 관리 서비스입니다. 할 일의 상태만 바꾸면 주간 계획과 1년 목표의 진행률이 저절로 따라 바뀝니다. 일상 메뉴에서는 읽은 책과 본 영화, 여행 일정도 함께 기록합니다.",
@@ -68,6 +68,7 @@ export const services: ServiceItem[] = [
         "1년 목표 → 주간 계획 → 할 일을 연결해 일·주·년 화면으로 보기",
         "할 일 카드를 끌어 옮겨 상태를 바꾸는 보드",
         "주간 진행률 자동 계산, 프로젝트별 D-day",
+        "지식을 적어 지도에서 찾고, AI가 정리와 연결, 답변을 돕는 브레인",
         "구글 캘린더·Gmail·Tasks 연동, 오늘 날씨, 다크모드",
         "책·영화·게임을 검색해 더하고 별점과 감상 기록, 단어장 카드로 외우기",
         "조건에 맞는 여행지와 일정을 AI가 추천하고, 고쳐서 저장",
@@ -148,12 +149,12 @@ export const services: ServiceItem[] = [
       "히라가나를 듣고 획순대로 따라 쓰고, 단어와 퀴즈, 복습으로 익히는 온 가족 일본어 학습 서비스",
     url: "/demo/jpn",
     demo: true,
-    image: "/services/jpn.png",
+    image: "/services/jpn-2.png",
     intro: {
       summary:
         "일본어를 처음 배우는 사람이 히라가나부터 차근차근 익히는 온 가족 일본어 학습 서비스입니다. 한 행씩 보고, 듣고, 써 보고, 배운 글자로만 된 단어를 읽습니다. 배운 글자는 잊을 때쯤 복습으로 다시 나옵니다.",
       features: [
-        "기본 46자부터 탁음, 요음, 작은 っ까지 17개 수업",
+        "기본 46자부터 탁음, 요음, 작은 っ까지 20개 수업",
         "획순 애니메이션과 손가락·마우스로 따라 쓰기",
         "일본어 음성 듣기, 헷갈리는 글자 구별하기, 확인 퀴즈",
         "1·3·7·14·30일 간격 복습, 글자표, 학습량 통계",
@@ -174,7 +175,7 @@ export const services: ServiceItem[] = [
       "보험과 건강, 관리비, 세금, 가계부, 대출, 가족 일정까지 집안일을 한곳에서 챙기는 가족 관리 서비스",
     url: "/demo/insure",
     demo: true,
-    image: "/services/insure.png",
+    image: "/services/insure-2.png",
     intro: {
       summary:
         "흩어져 있는 집안의 보험, 건강, 돈, 일정을 가족이 함께 관리하는 서비스입니다. 증권이나 고지서를 찍어 올리면 내용을 읽어 채워 주고, 이번 달에 나갈 돈과 할 일을 첫 화면에 모아 보여 줍니다. 데모는 지어낸 가족의 예시 자료로 움직이며 입력한 내용을 저장하지 않습니다.",
@@ -204,7 +205,7 @@ export const services: ServiceItem[] = [
       "서버와 서비스의 상태, 응답 시간, 오류, 공격 시도를 한 화면에서 살피는 서버 모니터링 서비스",
     url: "/demo/scan",
     demo: true,
-    image: "/services/serverpulse.png",
+    image: "/services/serverpulse-2.png",
     intro: {
       summary:
         "서버와 여러 서비스가 지금 괜찮은지 한 화면에서 살피는 모니터링 시스템입니다. 느려지거나 오류가 늘어난 때를 누르면 그 시점의 배포, 오류, 공격 시도를 함께 보며 원인을 찾을 수 있습니다.",
@@ -270,7 +271,7 @@ export const services: ServiceItem[] = [
     description:
       "국내외 주식 시세와 주요 지수, 업종 지도, 최신 뉴스를 한 화면에서 보는 주식 정보 서비스",
     url: "https://board.allzyy.com",
-    image: "/services/board-2.png",
+    image: "/services/board-3.png",
     intro: {
       summary:
         "국내외 주식시장의 흐름을 한 화면에서 보는 주식 정보 서비스입니다. 주요 지수부터 업종 지도, 종목 차트, 뉴스와 증권사 리포트까지 이어서 살펴볼 수 있습니다.",
@@ -278,6 +279,7 @@ export const services: ServiceItem[] = [
         "국내외 주요 지수와 종목 시세",
         "시가총액 크기로 보는 업종 지도",
         "캔들·이동평균 차트와 종목 비교",
+        "DART 공시로 보는 분기 실적과 AI 실적 브리핑",
         "최신 뉴스, 증권사 리포트, 관심 종목",
       ],
       stack: [
@@ -297,7 +299,7 @@ export const services: ServiceItem[] = [
     description:
       "로또 6/45와 연금복권의 지난 회차 통계를 살펴보고, 기준을 골라 번호를 만드는 서비스",
     url: "https://lotto.allzyy.com",
-    image: "/services/lotto-2.png",
+    image: "/services/lotto-3.png",
     intro: {
       summary:
         "로또 6/45와 연금복권의 지난 당첨 번호를 통계로 살펴보고, 고른 기준에 맞춰 번호를 만드는 서비스입니다. 통계는 참고용이며 당첨을 보장하지 않습니다.",
@@ -361,8 +363,8 @@ export const services: ServiceItem[] = [
         "안정·균형·공격 매매 성향, 긴급 정지",
       ],
       stack: [
-        "Next.js 14",
-        "React 18",
+        "Next.js 16",
+        "React 19",
         "TypeScript",
         "Tailwind CSS",
         "Lightweight Charts",
