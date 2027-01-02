@@ -60,7 +60,7 @@ export const services: ServiceItem[] = [
       "목표와 할 일을 하나로 잇고, 독서·영화·게임·단어장·여행까지 기록하는 개인 관리 서비스",
     url: "/demo/todo/day",
     demo: true,
-    image: "/services/todo-3.png",
+    image: "/services/todo-4.png",
     intro: {
       summary:
         "1년 목표, 주간 계획, 오늘 할 일이 따로 놀지 않도록 하나로 이은 개인 관리 서비스입니다. 할 일의 상태만 바꾸면 주간 계획과 1년 목표의 진행률이 저절로 따라 바뀝니다. 일상 메뉴에서는 읽은 책과 본 영화, 여행 일정도 함께 기록합니다.",
@@ -271,7 +271,7 @@ export const services: ServiceItem[] = [
     description:
       "국내외 주식 시세와 주요 지수, 업종 지도, 최신 뉴스를 한 화면에서 보는 주식 정보 서비스",
     url: "https://board.allzyy.com",
-    image: "/services/board-3.png",
+    image: "/services/board-4.png",
     intro: {
       summary:
         "국내외 주식시장의 흐름을 한 화면에서 보는 주식 정보 서비스입니다. 주요 지수부터 업종 지도, 종목 차트, 뉴스와 증권사 리포트까지 이어서 살펴볼 수 있습니다.",
@@ -324,7 +324,7 @@ export const services: ServiceItem[] = [
       "코인 실시간 시세와 매매 기록, 자산 흐름을 한눈에 보여 주는 자동매매 대시보드",
     url: "/demo/trading/",
     demo: true,
-    image: "/services/trading-2.png",
+    image: "/services/trading-3.png",
     intro: {
       summary:
         "시세와 지표를 AI가 분석해 코인 현물을 사고파는 자동매매 프로그램과, 그 결과를 살펴보는 대시보드입니다. 데모는 예시 데이터로 움직이며 실제 주문을 내지 않습니다.",
